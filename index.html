@@ -1,0 +1,774 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fala Dengue</title>
+<meta name="description" content="Fala Dengue: canal entre o morador de Viçosa (MG) e a Vigilância Ambiental. A denúncia vira ordem de serviço para o agente de endemias e a gestão acompanha tudo no mapa.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Fala Dengue: quem vê o foco, fala. A cidade responde.">
+<meta property="og:description" content="Canal entre o morador de Viçosa (MG) e a Vigilância Ambiental. A denúncia vira ordem de serviço para o agente de endemias e a gestão acompanha tudo no mapa.">
+<meta property="og:image" content="https://r4nges.github.io/fala-dengue-site/assets/compartilhar.png">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#0E4B3C">
+<link rel="icon" href="assets/fala-dengue-simbolo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:opsz,wght@6..12,400..800&family=Roboto+Slab:wght@700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#0E4B3C;
+  --verde-escuro:#0A3A2E;
+  --verde-grade:#4A9C80;
+  --verde-suave:#DCE8D3;
+  --verde-borda:#6FA37E;
+  --amarelo:#FFC72C;
+  --creme:#F4EFE3;
+  --branco:#FFFFFF;
+  --texto:#12302A;
+  --texto-2:#4B6159;
+  --linha:#D9E1D6;
+  /* níveis do mapa de calor (não alterar) */
+  --nv-verde:#2E9E44;
+  --nv-amarelo:#F2C511;
+  --nv-laranja:#EE7D22;
+  --nv-vermelho:#D7301F;
+  --slab:"Roboto Slab",Georgia,serif;
+  --mono:ui-monospace,"SFMono-Regular",Consolas,"Liberation Mono",monospace;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:80px}
+body{font-family:"Nunito Sans",system-ui,sans-serif;background:var(--creme);color:var(--texto);
+  font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{max-width:100%;display:block}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--amarelo);outline-offset:3px;border-radius:6px}
+.wrap{width:min(1160px,100% - 32px);margin-inline:auto}
+h1,h2,h3{line-height:1.12;font-weight:800}
+h2{font-family:var(--slab);font-size:clamp(1.9rem,1.2rem + 2.4vw,2.75rem);letter-spacing:-.01em;max-width:22ch;color:var(--verde)}
+h3{font-size:1.25rem}
+.lead{font-size:1.1875rem;color:var(--texto-2);max-width:60ch;margin-top:20px}
+section{padding-block:clamp(72px,9vw,120px)}
+
+/* ---------- cabeçalho ---------- */
+.topo{position:sticky;top:0;z-index:20;background:rgba(255,255,255,.94);backdrop-filter:blur(10px);
+  -webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.topo .wrap{display:flex;align-items:center;justify-content:space-between;gap:24px;height:68px}
+.topo img{height:36px;width:auto}
+.topo nav{display:flex;align-items:center;gap:28px;font-size:.9375rem;font-weight:700;color:var(--verde)}
+.topo nav a{text-decoration:none;padding:6px 0;border-bottom:2px solid transparent}
+.topo nav a:hover{border-color:var(--verde-borda)}
+.topo nav .nav-pri{background:var(--amarelo);padding:8px 18px;border-radius:999px;border:0}
+.topo nav .nav-pri:hover{background:#FFD45A}
+@media (max-width:820px){.topo nav a:not(.nav-pri){display:none}}
+
+/* ---------- hero com sonar ---------- */
+.hero{position:relative;background:var(--verde);color:var(--branco);overflow:hidden;
+  padding-block:clamp(56px,7vw,96px) clamp(120px,12vw,170px)}
+.sonar{position:absolute;inset:0;pointer-events:none}
+.sonar svg{position:absolute;inset:0;width:100%;height:100%}
+.varredura{position:absolute;border-radius:50%;
+  background:conic-gradient(from 0deg,rgba(244,239,227,0) 0deg,rgba(244,239,227,0) 290deg,rgba(244,239,227,.07) 330deg,rgba(244,239,227,.2) 359.5deg,rgba(244,239,227,0) 360deg)}
+.onda{position:absolute;left:0;right:0;bottom:-1px;width:100%;height:clamp(60px,8vw,110px);display:block}
+.hero .wrap{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:56px;align-items:center}
+.hero h1{font-family:var(--slab);font-size:clamp(2.4rem,1.3rem + 3.4vw,3.6rem);letter-spacing:-.01em;line-height:1.05}
+.hero h1 span{display:block;color:var(--amarelo)}
+.hero p{margin-top:24px;font-size:1.1875rem;color:#D6E5DE;max-width:44ch}
+.acoes{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 26px;border-radius:999px;
+  font-weight:800;font-size:1rem;text-decoration:none;border:2px solid transparent;transition:background .2s,border-color .2s}
+.btn-pri{background:var(--amarelo);color:var(--verde)}
+.btn-pri:hover{background:#FFD45A}
+.btn-sec{border-color:rgba(244,239,227,.5);color:var(--creme)}
+.btn-sec:hover{border-color:var(--creme);background:rgba(244,239,227,.08)}
+
+/* protocolo */
+.protocolo{background:var(--branco);color:var(--texto);border-radius:28px;padding:28px 28px 8px;
+  box-shadow:0 30px 60px -24px rgba(0,0,0,.5);position:relative}
+.prot-topo{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.prot-rotulo{font-size:.875rem;color:var(--texto-2)}
+.prot-cod{font-family:var(--mono);font-size:1.375rem;font-weight:700;letter-spacing:.02em;color:var(--verde)}
+.selo{font-size:.8125rem;font-weight:800;padding:5px 14px;border-radius:999px;background:var(--verde-suave);color:var(--verde);white-space:nowrap;transition:background .4s}
+.selo.feito{background:var(--amarelo)}
+.linha-tempo{list-style:none;margin-top:22px;border-top:1px solid var(--linha);padding-top:8px}
+.linha-tempo li{display:grid;grid-template-columns:28px 1fr auto;gap:2px 14px;padding:13px 0;position:relative;transition:opacity .5s}
+.linha-tempo li::before{content:"";position:absolute;left:8px;top:34px;bottom:-12px;width:2px;background:var(--linha)}
+.linha-tempo li::after{content:"";position:absolute;left:8px;top:34px;bottom:-12px;width:2px;background:var(--verde);
+  transform:scaleY(0);transform-origin:top;transition:transform .7s ease .3s}
+.linha-tempo li:last-child::before,.linha-tempo li:last-child::after{display:none}
+.ponto{width:18px;height:18px;border-radius:50%;margin-top:3px;border:2px solid var(--verde);background:var(--branco);z-index:1;transition:background .3s}
+.linha-tempo strong{font-size:1rem}
+.linha-tempo small{grid-column:2/4;font-size:.875rem;color:var(--texto-2)}
+.linha-tempo time{font-size:.875rem;color:var(--texto-2);font-variant-numeric:tabular-nums}
+.linha-tempo .quem{font-weight:800;color:var(--verde)}
+.js .linha-tempo li{opacity:.3}
+.linha-tempo li.on{opacity:1}
+.linha-tempo li.on .ponto{background:var(--verde)}
+.linha-tempo li.on::after{transform:scaleY(1)}
+.medidas{display:grid;grid-template-columns:1fr 1fr;margin:8px -28px 0;border-top:1px solid var(--linha);transition:opacity .6s}
+.js .medidas{opacity:0}
+.medidas.on{opacity:1}
+.medidas div{padding:16px 28px}
+.medidas div+div{border-left:1px solid var(--linha)}
+.medidas b{display:block;font-family:var(--slab);font-size:1.875rem;color:var(--verde);font-variant-numeric:tabular-nums}
+.medidas b span{font-family:"Nunito Sans",sans-serif;font-size:1rem;margin-left:3px}
+.medidas p{font-size:.8125rem;color:var(--texto-2);margin:0}
+
+/* ---------- animações disparadas pela rolagem ---------- */
+.js [data-vis] .surge{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+.js [data-vis].visto .surge{opacity:1;transform:none}
+
+/* ---------- problema ---------- */
+.fluxo{list-style:none;display:grid;grid-template-columns:repeat(5,1fr);margin-top:56px;counter-reset:passo;position:relative}
+.fluxo li{position:relative;padding:24px 20px 0 0;counter-increment:passo}
+.fluxo li::after{content:"";position:absolute;left:0;right:0;top:0;height:3px;background:var(--verde);border-radius:2px;
+  transform-origin:left;transition:transform .5s ease}
+.fluxo li:last-child::after{background:repeating-linear-gradient(90deg,var(--nv-vermelho) 0 10px,transparent 10px 16px)}
+.fluxo li::before{content:counter(passo);position:absolute;top:-15px;left:0;width:32px;height:32px;border-radius:50%;z-index:1;
+  background:var(--verde);color:var(--branco);font-weight:800;font-size:.875rem;display:grid;place-items:center;transition:transform .35s ease}
+.fluxo li:last-child::before{background:var(--nv-vermelho)}
+.fluxo b{display:block;font-size:1rem;margin-top:8px}
+.fluxo span{font-size:.9375rem;color:var(--texto-2)}
+.js .fluxo li::after{transform:scaleX(0)}
+.js .fluxo li::before{transform:scale(0)}
+.js .fluxo li > *{opacity:0;transition:opacity .5s ease}
+.fluxo.visto li::after{transform:scaleX(1)}
+.fluxo.visto li::before{transform:scale(1)}
+.fluxo.visto li > *{opacity:1}
+.fluxo li:nth-child(2)::after,.fluxo li:nth-child(2)::before,.fluxo li:nth-child(2) > *{transition-delay:.45s}
+.fluxo li:nth-child(3)::after,.fluxo li:nth-child(3)::before,.fluxo li:nth-child(3) > *{transition-delay:.9s}
+.fluxo li:nth-child(4)::after,.fluxo li:nth-child(4)::before,.fluxo li:nth-child(4) > *{transition-delay:1.35s}
+.fluxo li:nth-child(5)::after,.fluxo li:nth-child(5)::before,.fluxo li:nth-child(5) > *{transition-delay:1.8s}
+.fluxo.visto li:last-child::before{animation:alerta 1.2s ease 2.4s 2}
+@keyframes alerta{0%,100%{box-shadow:0 0 0 0 rgba(215,48,31,.5)}60%{box-shadow:0 0 0 14px rgba(215,48,31,0)}}
+.fluxo-nota{margin-top:20px;font-size:.875rem;color:var(--texto-2)}
+@media (max-width:860px){
+  .fluxo{grid-template-columns:1fr;margin-left:15px}
+  .fluxo li{padding:0 0 26px 32px}
+  .fluxo li::after{left:0;right:auto;top:0;bottom:0;width:3px;height:auto;transform-origin:top}
+  .fluxo li:last-child::after{background:repeating-linear-gradient(180deg,var(--nv-vermelho) 0 10px,transparent 10px 16px)}
+  .js .fluxo li::after{transform:scaleY(0)}
+  .fluxo.visto li::after{transform:scaleY(1)}
+  .fluxo li::before{left:-15px;top:0}
+  .fluxo b{margin-top:4px}
+}
+.evidencias{display:grid;grid-template-columns:1.3fr 1fr;gap:56px;margin-top:80px;align-items:start}
+.citacao{position:relative;background:var(--branco);border-radius:32px;padding:40px 40px 36px;
+  font-size:clamp(1.3rem,1rem + 1vw,1.625rem);line-height:1.4;font-weight:700}
+.citacao::before{content:"“";position:absolute;top:-30px;left:32px;font-family:var(--slab);font-size:6rem;line-height:1;color:var(--amarelo)}
+.citacao footer{margin-top:18px;font-size:.9375rem;font-weight:400;color:var(--texto-2)}
+.fatos{list-style:none;display:grid;gap:22px}
+.fatos li{display:grid;grid-template-columns:44px 1fr;gap:16px;align-items:start}
+.fatos .ic{width:44px;height:44px;border-radius:14px;background:var(--verde-suave);display:grid;place-items:center;color:var(--verde)}
+.fatos .ic svg{width:22px;height:22px}
+.fatos b{font-size:1.0625rem}
+.fatos p{font-size:.9375rem;color:var(--texto-2);margin-top:2px}
+.fonte{font-size:.8125rem;color:var(--texto-2);margin-top:48px;max-width:80ch}
+
+/* ---------- sistema ---------- */
+.sistema-caixa{position:relative;overflow:hidden;background:var(--verde-suave);border:1.5px solid var(--verde-borda);
+  border-radius:40px;padding:clamp(28px,4vw,56px);margin-top:48px}
+.sistema-caixa > svg{position:absolute;right:0;top:0;width:520px;height:420px;pointer-events:none}
+.pessoas{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+.pessoa{background:var(--branco);border-radius:28px;padding:28px}
+.pessoa .ic{width:52px;height:52px;border-radius:50%;background:var(--amarelo);display:grid;place-items:center;color:var(--verde);margin-bottom:16px}
+.pessoa .ic svg{width:26px;height:26px}
+.pessoa h3{font-family:var(--slab);color:var(--verde)}
+.pessoa .onde{font-size:.875rem;color:var(--texto-2);margin-top:4px}
+.pessoa ul{margin-top:16px;padding-left:20px;display:grid;gap:8px;font-size:1rem}
+.pessoa li::marker{color:var(--verde-borda)}
+@media (max-width:900px){.pessoas{grid-template-columns:1fr}}
+.indicadores{position:relative;margin-top:20px;display:grid;grid-template-columns:.8fr 1fr 1fr;gap:20px;align-items:stretch}
+.ind-intro{padding:12px 8px}
+.ind-intro h3{font-family:var(--slab);font-size:1.5rem;color:var(--verde)}
+.ind-intro p{font-size:1rem;color:var(--texto-2);margin-top:10px}
+.ind{background:var(--branco);border-radius:28px;padding:28px}
+.ind b{font-size:1.0625rem;display:block}
+.ind p{font-size:.9375rem;color:var(--texto-2);margin-top:6px}
+.regua{margin-top:22px;height:12px;border-radius:6px;background:var(--linha);position:relative;overflow:hidden}
+.regua i{position:absolute;inset:0;border-radius:6px;background:linear-gradient(90deg,var(--verde) 0 70%,var(--nv-laranja) 70% 100%);
+  transform-origin:left;transition:transform 1.6s cubic-bezier(.4,0,.2,1)}
+.js .regua i{transform:scaleX(0)}
+.visto .regua i{transform:scaleX(1)}
+.regua-leg{display:flex;justify-content:space-between;font-size:.75rem;color:var(--texto-2);margin-top:6px}
+.medida{margin-top:18px;height:48px}
+.medida svg{width:100%;height:100%;overflow:visible}
+.medida .tracejado{stroke-dasharray:6 6;stroke-dashoffset:0}
+.js .medida .linha-m{stroke-dashoffset:260;transition:stroke-dashoffset 1.4s ease .3s}
+.visto .medida .linha-m{stroke-dashoffset:0}
+.js .medida .pino2{opacity:0;transform:translateY(-14px);transition:opacity .4s ease 1.6s,transform .4s cubic-bezier(.3,1.6,.6,1) 1.6s}
+.visto .medida .pino2{opacity:1;transform:none}
+@media (max-width:900px){.indicadores{grid-template-columns:1fr}}
+
+/* ---------- telas ---------- */
+.abas{display:flex;flex-wrap:wrap;gap:8px;margin-top:36px}
+.aba{font:inherit;font-weight:800;font-size:.9375rem;min-height:46px;padding:0 22px;border-radius:999px;cursor:pointer;
+  border:2px solid var(--verde);background:transparent;color:var(--verde);transition:background .2s,color .2s}
+.aba:hover{background:var(--verde-suave)}
+.aba[aria-selected="true"]{background:var(--verde);color:var(--branco)}
+.painel-aba{margin-top:44px}
+.painel-aba[hidden]{display:none}
+.painel-aba:not([hidden]) .cena > *{animation:entra .5s ease both}
+.painel-aba:not([hidden]) .cena > *:nth-child(2){animation-delay:.1s}
+@keyframes entra{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.cena{display:flex;gap:40px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+.cena figcaption{font-size:.9375rem;color:var(--texto-2);margin-top:16px;max-width:36ch}
+.cena figcaption b{color:var(--texto);display:block}
+.celular{width:290px;border-radius:40px;padding:10px;background:#10231C;box-shadow:0 24px 48px -24px rgba(14,75,60,.6)}
+.celular .tela{border-radius:31px;overflow:hidden;height:560px;background:var(--branco);overflow-y:auto;scrollbar-width:thin}
+.navegador{flex:1 1 640px;max-width:860px;border-radius:18px;overflow:hidden;background:var(--branco);
+  border:1px solid var(--linha);box-shadow:0 24px 48px -28px rgba(14,75,60,.5)}
+.barra{display:flex;align-items:center;gap:8px;height:36px;padding:0 14px;background:#E6ECE5;border-bottom:1px solid var(--linha)}
+.barra i{width:10px;height:10px;border-radius:50%;background:#C3CFC6}
+.barra span{margin-left:12px;font-size:.75rem;color:var(--texto-2);background:var(--branco);padding:2px 12px;border-radius:6px}
+.aviso-ficticio{margin-top:36px;font-size:.875rem;color:var(--texto-2);text-align:center}
+
+/* app do agente, desenhado em HTML */
+.app{font-size:.875rem;line-height:1.4;color:var(--texto)}
+.app-topo{background:var(--verde);color:var(--branco);padding:18px 16px 14px}
+.app-topo b{font-size:1.125rem;display:block}
+.app-topo span{font-size:.8125rem;color:#D6E5DE}
+.app-bairro{margin:12px 16px 4px;display:flex;justify-content:space-between;align-items:center;
+  border:1px solid var(--linha);border-radius:12px;padding:10px 12px;font-weight:700}
+.app-sync{margin:0 16px;font-size:.75rem;color:var(--texto-2)}
+.os{margin:12px 16px 0;border:1px solid var(--linha);border-radius:14px;padding:12px}
+.os.ativa{border:2px solid var(--verde)}
+.os-cod{font-family:var(--mono);font-weight:700;color:var(--verde);font-size:.8125rem}
+.os p{margin-top:2px}
+.os .tipo{color:var(--texto-2);font-size:.8125rem}
+.os .acao{margin-top:10px;display:block;text-align:center;background:var(--amarelo);color:var(--verde);font-weight:800;border-radius:999px;padding:9px}
+.os .gps{margin-top:8px;font-size:.75rem;color:var(--verde);font-weight:700}
+
+/* ---------- onde estamos ---------- */
+.estado{background:var(--branco);border-radius:48px 48px 0 0}
+.marcos{list-style:none;margin-top:52px;max-width:820px}
+.marco{display:grid;grid-template-columns:132px 28px 1fr;gap:0 20px}
+.marco time{font-weight:800;font-size:.9375rem;text-align:right;padding-top:1px;color:var(--verde)}
+.marco .eixo{position:relative;display:flex;justify-content:center}
+.marco .eixo::before{content:"";position:absolute;top:0;bottom:0;width:2px;background:var(--linha)}
+.marco:first-child .eixo::before{top:10px}
+.marco:last-child .eixo::before{bottom:auto;height:10px}
+.marco .eixo i{position:relative;width:18px;height:18px;border-radius:50%;margin-top:3px;background:var(--branco);border:2px solid var(--verde);z-index:1}
+.marco.feito .eixo i{background:var(--verde)}
+.marco.agora .eixo i{background:var(--amarelo)}
+.marco.agora .eixo i::before,.marco.agora .eixo i::after{content:"";position:absolute;inset:-2px;border-radius:50%;border:2px solid var(--amarelo);
+  animation:ping 2.4s ease-out infinite}
+.marco.agora .eixo i::after{animation-delay:1.2s}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(3.4);opacity:0}}
+.marco .corpo{padding-bottom:36px}
+.marco h3{font-family:var(--slab);color:var(--verde)}
+.marco .corpo p{font-size:.9375rem;color:var(--texto-2);margin-top:4px;max-width:60ch}
+.marco .hoje{display:inline-block;margin-left:10px;font-family:"Nunito Sans",sans-serif;font-size:.75rem;font-weight:800;padding:2px 10px;
+  border-radius:999px;background:var(--amarelo);color:var(--verde);vertical-align:3px}
+.js .marcos[data-vis] .marco{opacity:0;transform:translateX(-12px);transition:opacity .5s ease,transform .5s ease}
+.js .marcos.visto .marco{opacity:1;transform:none}
+.marcos .marco:nth-child(2){transition-delay:.15s}
+.marcos .marco:nth-child(3){transition-delay:.3s}
+.marcos .marco:nth-child(4){transition-delay:.45s}
+.marcos .marco:nth-child(5){transition-delay:.6s}
+.marcos .marco:nth-child(6){transition-delay:.75s}
+@media (max-width:640px){
+  .marco{grid-template-columns:28px 1fr;gap:0 14px}
+  .marco time{grid-column:2;text-align:left}
+  .marco .eixo{grid-column:1;grid-row:1/3}
+  .marco .corpo{grid-column:2}
+}
+
+/* ---------- validação ---------- */
+.validar{position:relative;overflow:hidden;background:var(--verde);color:var(--branco);padding-top:clamp(110px,12vw,170px)}
+.validar .onda-topo{position:absolute;left:0;right:0;top:-1px;width:100%;height:clamp(60px,8vw,110px)}
+.validar .aneis{position:absolute;left:-180px;bottom:-260px;width:720px;height:720px;pointer-events:none}
+.validar .wrap{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:start}
+.validar h2{color:var(--branco);max-width:16ch}
+.validar .lead{color:#D6E5DE}
+.perguntas{list-style:none;display:grid;gap:14px}
+.perguntas li{background:rgba(244,239,227,.08);border:1px solid rgba(244,239,227,.18);border-radius:24px;padding:22px 24px}
+.perguntas b{display:block;font-size:1.125rem}
+.perguntas p{font-size:.9375rem;color:#D6E5DE;margin-top:4px}
+.lgpd{margin-top:28px;font-size:.875rem;color:#D6E5DE;display:flex;gap:12px;align-items:flex-start}
+.lgpd svg{flex:none;width:22px;height:22px;color:var(--amarelo);margin-top:1px}
+@media (max-width:860px){.validar .wrap,.evidencias,.hero .wrap{grid-template-columns:1fr}}
+
+/* ---------- rodapé ---------- */
+.rodape{background:var(--verde-escuro);color:#C9DCD3;padding-block:56px;font-size:.9375rem}
+.rodape .wrap{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:40px}
+.rodape img{height:38px;width:auto;margin-bottom:16px}
+.rodape h3{color:var(--branco);font-size:1rem;margin-bottom:10px}
+.rodape ul{list-style:none;display:grid;gap:4px}
+.rodape .lema{margin-top:16px;font-family:var(--slab);color:var(--amarelo);font-size:1.0625rem}
+@media (max-width:860px){.rodape .wrap{grid-template-columns:1fr}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  html{scroll-behavior:auto}
+}
+</style>
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+
+<header class="topo">
+  <div class="wrap">
+    <a href="#inicio" aria-label="Fala Dengue, início"><img src="assets/fala-dengue-horizontal.svg" alt="Fala Dengue"></a>
+    <nav aria-label="Seções">
+      <a href="#problema">O problema</a>
+      <a href="#sistema">Como funciona</a>
+      <a href="#estado">Onde estamos</a>
+      <a class="nav-pri" href="#telas">Ver as telas</a>
+    </nav>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero" aria-labelledby="titulo">
+    <div class="sonar" aria-hidden="true">
+      <svg id="grade" preserveAspectRatio="none"></svg>
+      <div class="varredura" id="varredura"></div>
+    </div>
+
+    <div class="wrap">
+      <div>
+        <h1 id="titulo">Quem vê o foco, fala. <span>A cidade responde.</span></h1>
+        <p>O Fala Dengue é o canal entre o morador de Viçosa (MG) e a Vigilância Ambiental. A denúncia vira ordem de serviço para o agente de endemias, e a gestão acompanha tudo no mapa.</p>
+        <div class="acoes">
+          <a class="btn btn-pri" href="#telas">Ver as telas</a>
+          <a class="btn btn-sec" href="#sistema">Como funciona</a>
+        </div>
+      </div>
+
+      <article class="protocolo" aria-label="Exemplo de protocolo acompanhado do início ao fim">
+        <div class="prot-topo">
+          <div>
+            <div class="prot-rotulo">Protocolo</div>
+            <div class="prot-cod">VIC-2026-000067</div>
+          </div>
+          <span class="selo" id="selo">Em atendimento</span>
+        </div>
+        <ol class="linha-tempo" id="linha-tempo">
+          <li><span class="ponto"></span><strong>Denúncia recebida</strong><time>05/11, 13:08</time>
+            <small><span class="quem">Morador</span>, pelo celular, com foto e localização</small></li>
+          <li><span class="ponto"></span><strong>Ordem de serviço gerada</strong><time>05/11, 13:08</time>
+            <small><span class="quem">Sistema</span>, para a equipe do bairro Centro</small></li>
+          <li><span class="ponto"></span><strong>Endereço confirmado no local</strong><time>07/11, 04:02</time>
+            <small><span class="quem">Agente</span>, pelo GPS, a 83 m do endereço informado</small></li>
+          <li><span class="ponto"></span><strong>Visita registrada</strong><time>07/11, 04:08</time>
+            <small><span class="quem">Agente</span>, no app, ainda na rua</small></li>
+        </ol>
+        <div class="medidas" id="medidas">
+          <div><b><em data-conta="39" style="font-style:normal">39</em><span>h</span></b><p>da denúncia até a visita</p></div>
+          <div><b><em data-conta="83" style="font-style:normal">83</em><span>m</span></b><p>de erro no endereço informado</p></div>
+        </div>
+      </article>
+    </div>
+
+    <svg class="onda" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 64C180 22 330 18 520 52C700 84 860 96 1040 62C1200 32 1330 34 1440 58V110H0Z" fill="#F4EFE3"/>
+    </svg>
+  </section>
+
+  <section id="problema">
+    <div class="wrap">
+      <h2>Em Viçosa, a notificação chega com o endereço antigo.</h2>
+      <p class="lead">Em 2024 a cidade teve 5.459 casos prováveis de dengue e passou 26 semanas em alerta vermelho. O alerta acendeu na semana 2 e o pico veio na semana 15. Quem trabalha na vigilância conta que a equipe sai para o bloqueio e, muitas vezes, bate na casa errada.</p>
+
+      <ol class="fluxo" data-vis aria-label="Caminho atual de uma notificação">
+        <li><b>Hospital ou laboratório</b><span>preenche a ficha de notificação</span></li>
+        <li><b>Vigilância epidemiológica</b><span>digita a ficha no SINAN</span></li>
+        <li><b>Repasse</b><span>o caso segue para a vigilância ambiental</span></li>
+        <li><b>Equipe de campo</b><span>sai para o bloqueio no endereço da ficha</span></li>
+        <li><b>A pessoa mudou</b><span>o endereço da ficha era antigo e a viagem se perde</span></li>
+      </ol>
+      <p class="fluxo-nota">Fluxo descrito por quem executa, nas entrevistas com a vigilância de Viçosa.</p>
+
+      <div class="evidencias" data-vis>
+        <blockquote class="citacao surge">
+          Realizar o bloqueio UBV e chegar na residência e a pessoa não morar ali. A notificação vem com o endereço antigo.
+          <footer>Relato de quem trabalha na vigilância de Viçosa. Os quatro profissionais entrevistados citaram o endereço errado por conta própria.</footer>
+        </blockquote>
+        <ul class="fatos surge">
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span>
+            <div><b>O dado oficial chega atrasado</b><p>Até a semana 12 de 2026, o SINAN registrava 40 casos. O InfoDengue já contava 292 notificações.</p></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11Z"/></svg></span>
+            <div><b>O mosquito nasce em 7 a 10 dias</b><p>Esse é o tempo do ovo ao Aedes adulto. Cada dia de espera pela visita dá vantagem ao mosquito.</p></div></li>
+          <li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg></span>
+            <div><b>A equipe volta para completar a ficha</b><p>Quando a notificação chega incompleta, alguém vai ao hospital ou ao laboratório buscar o endereço antes de sair.</p></div></li>
+        </ul>
+      </div>
+      <p class="fonte">Fontes: SINAN/DATASUS (TabNet, município de residência), InfoDengue (Fiocruz e FGV, geocódigo 3171303), Instituto Oswaldo Cruz e entrevistas da equipe com quatro profissionais da vigilância de Viçosa em 2026.</p>
+    </div>
+  </section>
+
+  <section id="sistema" style="padding-top:0">
+    <div class="wrap">
+      <h2>Como o Fala Dengue funciona</h2>
+      <p class="lead">O morador, o agente de endemias e a gestão usam o mesmo sistema. Cada informação entra uma vez, no lugar onde acontece.</p>
+
+      <div class="sistema-caixa">
+        <svg viewBox="0 0 520 420" aria-hidden="true">
+          <g fill="none" stroke="#0E4B3C" stroke-width="2">
+            <circle cx="460" cy="-40" r="120" opacity=".16"/><circle cx="460" cy="-40" r="190" opacity=".13"/>
+            <circle cx="460" cy="-40" r="260" opacity=".1"/><circle cx="460" cy="-40" r="330" opacity=".08"/>
+            <circle cx="460" cy="-40" r="400" opacity=".06"/>
+          </g>
+        </svg>
+        <div class="pessoas" data-vis>
+          <div class="pessoa surge">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2.5"/><path d="M11 18h2"/></svg></span>
+            <h3>Morador</h3>
+            <p class="onde">No navegador do celular, sem cadastro e sem instalar nada</p>
+            <ul>
+              <li>Informa o foco com foto e localização</li>
+              <li>Recebe um código para acompanhar o atendimento</li>
+              <li>Preenche tudo em menos de um minuto</li>
+            </ul>
+          </div>
+          <div class="pessoa surge" style="transition-delay:.12s">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span>
+            <h3>Agente de endemias</h3>
+            <p class="onde">No app Android, que funciona sem internet</p>
+            <ul>
+              <li>Vê as ordens de serviço do dia, por bairro</li>
+              <li>Confirma o endereço no local, pelo GPS</li>
+              <li>Registra a visita na rua e sincroniza depois</li>
+            </ul>
+          </div>
+          <div class="pessoa surge" style="transition-delay:.24s">
+            <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3Z"/><path d="M9 3v15M15 6v15"/></svg></span>
+            <h3>Vigilância Ambiental</h3>
+            <p class="onde">No painel web, no computador da equipe</p>
+            <ul>
+              <li>Mapa de calor das ocorrências em quatro níveis</li>
+              <li>Distribui as ordens entre as equipes de cada bairro</li>
+              <li>Acompanha os indicadores por semana e por bairro</li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="indicadores" data-vis>
+          <div class="ind-intro">
+            <h3>Dois indicadores calculados pelo sistema</h3>
+            <p>Os números saem do registro das visitas. A equipe não precisa de planilha à parte.</p>
+          </div>
+          <div class="ind">
+            <b>Tempo entre a notificação e a visita</b>
+            <p>Mediana e pior caso, por semana e por bairro. Mostra onde a resposta demora.</p>
+            <div class="regua" aria-hidden="true"><i></i></div>
+            <div class="regua-leg" aria-hidden="true"><span>notificação</span><span>visita</span></div>
+          </div>
+          <div class="ind">
+            <b>Erro de endereço em metros</b>
+            <p>Distância entre o endereço informado e o ponto que o agente confirma no local. Acima de 50 m conta como erro.</p>
+            <div class="medida" aria-hidden="true">
+              <svg viewBox="0 0 260 48">
+                <circle cx="10" cy="30" r="7" fill="#EE7D22"/>
+                <line class="tracejado" x1="10" y1="30" x2="246" y2="30" stroke="#D9E1D6" stroke-width="2"/>
+                <line class="linha-m" x1="10" y1="30" x2="246" y2="30" stroke="#0E4B3C" stroke-width="2" stroke-dasharray="260"/>
+                <g class="pino2"><circle cx="246" cy="30" r="8" fill="#FFC72C" stroke="#0E4B3C" stroke-width="2"/></g>
+                <text x="128" y="18" text-anchor="middle" font-size="13" font-weight="800" fill="#0E4B3C" font-family="Nunito Sans, sans-serif">83 m</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="telas" style="padding-top:0">
+    <div class="wrap">
+      <h2>As telas</h2>
+      <p class="lead">Escolha quem está usando.</p>
+
+      <div class="abas" role="tablist" aria-label="Telas por usuário">
+        <button class="aba" role="tab" id="t-morador" aria-controls="p-morador" aria-selected="true">Morador</button>
+        <button class="aba" role="tab" id="t-agente" aria-controls="p-agente" aria-selected="false" tabindex="-1">Agente</button>
+        <button class="aba" role="tab" id="t-gestao" aria-controls="p-gestao" aria-selected="false" tabindex="-1">Vigilância</button>
+      </div>
+
+      <div class="painel-aba" id="p-morador" role="tabpanel" aria-labelledby="t-morador">
+        <div class="cena">
+          <figure>
+            <div class="celular"><div class="tela" tabindex="0" aria-label="Tela do formulário, role para ver inteira"><img src="assets/telas/mobile-morador-vazio.png" alt="Formulário para informar um foco: tipo, foto, endereço e ponto no mapa" loading="lazy"></div></div>
+            <figcaption><b>Informar um foco</b>Tipo do foco, foto opcional e o ponto no mapa.</figcaption>
+          </figure>
+          <figure>
+            <div class="celular"><div class="tela" tabindex="0" aria-label="Tela de acompanhamento, role para ver inteira"><img src="assets/telas/mobile-acompanhar.png" alt="Acompanhamento do protocolo VIC-2026-000067 com histórico de status" loading="lazy"></div></div>
+            <figcaption><b>Acompanhar pelo código</b>O histórico mostra cada passo do atendimento.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="painel-aba" id="p-agente" role="tabpanel" aria-labelledby="t-agente" hidden>
+        <div class="cena">
+          <figure>
+            <div class="celular"><div class="tela app" role="img" aria-label="Esboço da tela de ordens do dia no app do agente">
+              <div class="app-topo"><b>Ordens do dia</b><span>Sexta, 7 de novembro</span></div>
+              <div class="app-bairro">Centro <span aria-hidden="true">▾</span></div>
+              <p class="app-sync">Sem internet. 2 registros aguardando envio.</p>
+              <div class="os ativa">
+                <div class="os-cod">VIC-2026-000067</div>
+                <p><b>Rua dos Estudantes, 123</b></p>
+                <p class="tipo">Terreno baldio, foto do morador</p>
+                <p class="gps">Você está a 83 m do endereço informado</p>
+                <span class="acao">Confirmar endereço aqui</span>
+              </div>
+              <div class="os">
+                <div class="os-cod">VIC-2026-000071</div>
+                <p><b>Av. Santa Rita, 410</b></p>
+                <p class="tipo">Caixa d'água descoberta</p>
+              </div>
+              <div class="os">
+                <div class="os-cod">VIC-2026-000074</div>
+                <p><b>Rua Gomes Barbosa, 88</b></p>
+                <p class="tipo">Notificação de caso, bloqueio</p>
+              </div>
+            </div></div>
+            <figcaption><b>Ordens do dia, sem internet</b>Esboço da tela do app Android. O agente confirma o endereço no local e o sistema mede a diferença.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="painel-aba" id="p-gestao" role="tabpanel" aria-labelledby="t-gestao" hidden>
+        <div class="cena">
+          <figure class="navegador">
+            <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>painel / visão geral</span></div>
+            <img src="assets/telas/desktop-painel-visao-geral.png" alt="Painel do supervisor com tempo até a visita, erro de endereço, ocorrências e áreas prioritárias" loading="lazy">
+          </figure>
+          <figure class="navegador">
+            <div class="barra" aria-hidden="true"><i></i><i></i><i></i><span>painel / mapa de calor</span></div>
+            <img src="assets/telas/desktop-painel-mapa.png" alt="Mapa de calor com áreas em verde, amarelo, laranja e vermelho em torno dos focos" loading="lazy">
+          </figure>
+        </div>
+      </div>
+
+      <p class="aviso-ficticio">Todas as telas usam dados fictícios de demonstração.</p>
+    </div>
+  </section>
+
+  <section id="estado" class="estado">
+    <div class="wrap">
+      <h2>Onde estamos</h2>
+      <p class="lead">O sistema já funciona de ponta a ponta com dados fictícios. A meta para o fim de novembro é colocar o app nas mãos dos agentes, em campo.</p>
+      <ol class="marcos" data-vis>
+        <li class="marco feito"><time>set–out 2026</time><span class="eixo"><i></i></span>
+          <div class="corpo"><h3>MVP construído</h3><p>Quatro sprints: a notificação gera ordem de serviço, o app do agente sincroniza sem internet, o morador tem seu canal e o painel mostra o mapa de calor e os dois indicadores.</p></div></li>
+        <li class="marco feito"><time>nov 2026</time><span class="eixo"><i></i></span>
+          <div class="corpo"><h3>Pronto para implantar</h3><p>Ordens distribuídas por bairro, com revezamento entre agentes. Pacote de implantação em servidor com HTTPS e backup.</p></div></li>
+        <li class="marco agora"><time>até 30/11</time><span class="eixo"><i></i></span>
+          <div class="corpo"><h3>Em rota <span class="hoje">agora</span></h3><p>Agentes usando o app em campo, ainda com dados fictícios, para ensaiar o fluxo completo.</p></div></li>
+        <li class="marco"><time>dez 2026</time><span class="eixo"><i></i></span>
+          <div class="corpo"><h3>Hackathon</h3><p>Produto 90% pronto para mercado.</p></div></li>
+        <li class="marco"><time>jan–fev 2027</time><span class="eixo"><i></i></span>
+          <div class="corpo"><h3>Acordo com a Prefeitura</h3><p>Ajustes finais, conversa jurídica e de negócio e o termo que permite usar dados reais.</p></div></li>
+        <li class="marco"><time>depois</time><span class="eixo"><i></i></span>
+          <div class="corpo"><h3>Piloto na rua</h3><p>Dois agentes, um bairro, três meses.</p></div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="validar" aria-labelledby="t-validar">
+    <svg class="onda-topo" viewBox="0 0 1440 110" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M0 0H1440V44C1300 80 1150 88 980 60C800 30 640 28 460 58C290 86 140 84 0 54Z" fill="#FFFFFF"/>
+    </svg>
+    <svg class="aneis" viewBox="0 0 720 720" aria-hidden="true">
+      <g fill="none" stroke="#F4EFE3" stroke-width="2">
+        <circle cx="360" cy="360" r="80" opacity=".16"/><circle cx="360" cy="360" r="150" opacity=".13"/>
+        <circle cx="360" cy="360" r="220" opacity=".1"/><circle cx="360" cy="360" r="290" opacity=".08"/>
+        <circle cx="360" cy="360" r="360" opacity=".06"/>
+      </g>
+    </svg>
+    <div class="wrap">
+      <div>
+        <h2 id="t-validar">Próximo passo: testar na rua</h2>
+        <p class="lead">Queremos acompanhar dois agentes em um bairro de Viçosa durante três meses e comparar os números com o fluxo atual. O próprio sistema faz as medições.</p>
+        <p class="lgpd"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4 6v6c0 4.5 3.4 8.3 8 9 4.6-.7 8-4.5 8-9V6Z"/></svg>
+          <span>O piloto com dados reais começa depois de um termo de cooperação com a Prefeitura, com as regras de tratamento de dados que a LGPD exige.</span></p>
+      </div>
+      <ul class="perguntas">
+        <li><b>A visita chega mais rápido?</b><p>Tempo entre a notificação e a visita, comparado com o fluxo atual.</p></li>
+        <li><b>O agente acerta o endereço?</b><p>Quantas visitas terminam a mais de 50 m do ponto certo e quanto esse número cai.</p></li>
+        <li><b>O morador usa o canal?</b><p>Quantas denúncias chegam e quantas são acompanhadas até o fim.</p></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="rodape">
+  <div class="wrap">
+    <div>
+      <img src="assets/fala-dengue-horizontal-negativo.svg" alt="Fala Dengue">
+      <p>Projeto da equipe GreenSync no Laboratório de Projetos (ADS504) do Centro Universitário de Viçosa, 2026.</p>
+      <p class="lema">Quem vê o foco, fala. A cidade responde.</p>
+    </div>
+    <div>
+      <h3>Equipe</h3>
+      <ul>
+        <li>Rangel Macedo Gonçalves</li>
+        <li>André Luiz Rodrigues Pinto</li>
+        <li>Fernanda Gonçalves da Silva</li>
+        <li>Gabriele Aparecida Resende Bhering</li>
+        <li>Gustavo Martins Barbosa</li>
+        <li>Leiliani de Freitas Lucas</li>
+      </ul>
+    </div>
+    <div>
+      <h3>Fontes dos dados</h3>
+      <ul>
+        <li>SINAN/DATASUS, TabNet</li>
+        <li>InfoDengue, Fiocruz e FGV</li>
+        <li>Instituto Oswaldo Cruz</li>
+      </ul>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var reduz = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* ---------- sonar e grade do hero ---------- */
+  var hero = document.querySelector('.hero');
+  var svg = document.getElementById('grade');
+  var varredura = document.getElementById('varredura');
+  var NS = 'http://www.w3.org/2000/svg';
+  var focos = [], cx = 0, cy = 0, raio = 0, rodando = false, visivel = true;
+  var PERIODO = 7000; // ms por volta
+
+  function semente(n){ var x = Math.sin(n * 127.1) * 43758.5453; return x - Math.floor(x); }
+
+  function montar(){
+    var w = hero.clientWidth, h = hero.clientHeight, estreito = w < 860;
+    cx = estreito ? w * 0.88 : w * 0.9;
+    cy = estreito ? h * 0.05 : h * 0.1;
+    raio = Math.hypot(Math.max(cx, w - cx), Math.max(cy, h - cy));
+    svg.setAttribute('viewBox', '0 0 ' + w + ' ' + h);
+    while (svg.firstChild) svg.removeChild(svg.firstChild);
+    focos = [];
+
+    var passo = 54, lado = 44, i = 0, frag = document.createDocumentFragment();
+    for (var x = -37; x < w; x += passo){
+      for (var y = -15; y < h; y += passo){
+        i++;
+        var mx = x + lado / 2, my = y + lado / 2;
+        var d = Math.hypot(mx - cx, my - cy);
+        var perto = 1 - Math.min(d / raio, 1);
+        var r = document.createElementNS(NS, 'rect');
+        r.setAttribute('x', x); r.setAttribute('y', y);
+        r.setAttribute('width', lado); r.setAttribute('height', lado); r.setAttribute('rx', 10);
+        var livre = estreito ? (my < 110 || mx > w * 0.8) : mx > w * 0.47;
+        var ehFoco = livre && d > 60 && d < 680 && semente(i) < 0.07;
+        if (ehFoco){
+          r.setAttribute('fill', '#FFC72C');
+          r.setAttribute('opacity', reduz ? 0.75 : 0.4);
+          var a = Math.atan2(mx - cx, -(my - cy)) * 180 / Math.PI;
+          focos.push({el: r, ang: (a + 360) % 360, aceso: -1e9});
+        } else {
+          r.setAttribute('fill', '#4A9C80');
+          r.setAttribute('opacity', (0.05 + 0.13 * Math.pow(perto, 1.6)).toFixed(3));
+        }
+        frag.appendChild(r);
+      }
+    }
+    for (var k = 1; k * 70 < raio; k++){
+      var c = document.createElementNS(NS, 'circle');
+      c.setAttribute('cx', cx); c.setAttribute('cy', cy); c.setAttribute('r', k * 70);
+      c.setAttribute('fill', 'none'); c.setAttribute('stroke', '#F4EFE3'); c.setAttribute('stroke-width', 2);
+      c.setAttribute('opacity', (0.3 * Math.pow(0.88, k - 1)).toFixed(3));
+      frag.appendChild(c);
+    }
+    var centro = document.createElementNS(NS, 'circle');
+    centro.setAttribute('cx', cx); centro.setAttribute('cy', cy); centro.setAttribute('r', 6);
+    centro.setAttribute('fill', '#FFC72C');
+    frag.appendChild(centro);
+    svg.appendChild(frag);
+
+    varredura.style.width = varredura.style.height = (raio * 2) + 'px';
+    varredura.style.left = (cx - raio) + 'px';
+    varredura.style.top = (cy - raio) + 'px';
+    varredura.style.display = reduz ? 'none' : 'block';
+  }
+
+  function quadro(t){
+    if (!rodando) return;
+    var ang = (t % PERIODO) / PERIODO * 360;
+    varredura.style.transform = 'rotate(' + ang + 'deg)';
+    for (var i = 0; i < focos.length; i++){
+      var f = focos[i];
+      var dif = (ang - f.ang + 360) % 360;
+      if (dif < 4 && t - f.aceso > PERIODO * 0.5) f.aceso = t;
+      var idade = t - f.aceso;
+      var op = 0.4 + 0.6 * Math.exp(-idade / 2400);
+      f.el.setAttribute('opacity', op.toFixed(3));
+    }
+    requestAnimationFrame(quadro);
+  }
+  function ligar(){
+    var deve = visivel && !document.hidden && !reduz;
+    if (deve && !rodando){ rodando = true; requestAnimationFrame(quadro); }
+    else if (!deve) rodando = false;
+  }
+
+  montar();
+  var espera;
+  window.addEventListener('resize', function(){ clearTimeout(espera); espera = setTimeout(montar, 150); });
+  document.addEventListener('visibilitychange', ligar);
+  if ('IntersectionObserver' in window){
+    new IntersectionObserver(function(e){ visivel = e[0].isIntersecting; ligar(); }).observe(hero);
+  }
+  ligar();
+
+  /* ---------- protocolo avança ---------- */
+  var passos = document.querySelectorAll('#linha-tempo li');
+  var medidas = document.getElementById('medidas');
+  var selo = document.getElementById('selo');
+  function contar(el){
+    var alvo = +el.getAttribute('data-conta'), ini = null;
+    function f(t){ if (!ini) ini = t; var p = Math.min((t - ini) / 900, 1);
+      el.textContent = Math.round(alvo * (1 - Math.pow(1 - p, 3))); if (p < 1) requestAnimationFrame(f); }
+    requestAnimationFrame(f);
+  }
+  function concluir(){
+    selo.textContent = 'Visitado'; selo.classList.add('feito');
+    medidas.classList.add('on');
+    if (!reduz) medidas.querySelectorAll('[data-conta]').forEach(contar);
+  }
+  if (reduz){
+    passos.forEach(function(p){ p.classList.add('on'); }); concluir();
+  } else {
+    passos.forEach(function(p, i){ setTimeout(function(){ p.classList.add('on'); }, 600 + i * 850); });
+    setTimeout(concluir, 600 + passos.length * 850);
+  }
+
+  /* ---------- revelações na rolagem ---------- */
+  var alvos = document.querySelectorAll('[data-vis]');
+  if ('IntersectionObserver' in window && !reduz){
+    var obs = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ e.target.classList.add('visto'); obs.unobserve(e.target); } });
+    }, {threshold: 0.25});
+    alvos.forEach(function(a){ obs.observe(a); });
+  } else {
+    alvos.forEach(function(a){ a.classList.add('visto'); });
+  }
+
+  /* ---------- abas das telas ---------- */
+  var abas = [].slice.call(document.querySelectorAll('.aba'));
+  function ativar(a){
+    abas.forEach(function(b){
+      var sel = b === a;
+      b.setAttribute('aria-selected', sel);
+      b.tabIndex = sel ? 0 : -1;
+      document.getElementById(b.getAttribute('aria-controls')).hidden = !sel;
+    });
+  }
+  abas.forEach(function(a, i){
+    a.addEventListener('click', function(){ ativar(a); });
+    a.addEventListener('keydown', function(e){
+      var d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+      if (!d) return;
+      var n = abas[(i + d + abas.length) % abas.length]; ativar(n); n.focus();
+    });
+  });
+})();
+</script>
+</body>
+</html>
