@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Demonstração · Fala Dengue</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="../assets/fala-dengue-simbolo.svg">
+<!--
+  O QR code da demonstração aponta para esta página, que não muda. Ela leva ao
+  servidor da demo, cujo endereço muda quando o túnel reinicia: troque o endereço
+  em DESTINO e no href do botão.
+-->
+<script>
+  var DESTINO = "https://denied-continental-scanned-olympus.trycloudflare.com/demo";
+  location.replace(DESTINO + location.hash);
+</script>
+<style>
+  body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0E4B3C;color:#fff;
+    font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:center;padding:24px}
+  img{width:44px;height:60px}
+  a{display:inline-block;margin-top:16px;background:#FFC72C;color:#0E4B3C;font-weight:800;
+    padding:14px 22px;border-radius:999px;text-decoration:none}
+  p{color:#D6E5DE;max-width:36ch;margin:12px auto 0}
+</style>
+</head>
+<body>
+<main>
+  <img src="../assets/fala-dengue-simbolo.svg" alt="">
+  <h1>Abrindo a demonstração…</h1>
+  <p>Se a página não abrir sozinha, toque no botão. Se ele também não abrir, a demonstração está fora do ar no momento.</p>
+  <a id="ir" href="https://denied-continental-scanned-olympus.trycloudflare.com/demo">Abrir a demonstração</a>
+</main>
+</body>
+</html>
